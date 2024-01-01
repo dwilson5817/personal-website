@@ -1,0 +1,33 @@
+stages:
+  - test
+  - deploy
+
+sast:
+  stage: test
+
+cdk-deploy:
+  id_tokens:
+    GITLAB_OIDC_TOKEN:
+      aud: https://gitlab.dylanw.dev
+  image: gitlab.dylanw.dev:5050/images/nodejs-aws-cli:latest
+  stage: deploy
+  script:
+    - >
+      export $(printf "AWS_ACCESS_KEY_ID=%s AWS_SECRET_ACCESS_KEY=%s AWS_SESSION_TOKEN=%s"
+      $(aws sts assume-role-with-web-identity
+      --role-arn ${ROLE_ARN}
+      --role-session-name "GitLabRunner-${CI_PROJECT_ID}-${CI_PIPELINE_ID}"
+      --web-identity-token ${GITLAB_OIDC_TOKEN}
+      --duration-seconds 3600
+      --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]'
+      --output text))
+    - aws sts get-caller-identity
+    - npm install --progress=false
+    - npm run build
+    - npm run cdk bootstrap
+    - npm run cdk deploy -- --require-approval=never
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+include:
+  - template: Security/SAST.gitlab-ci.yml
