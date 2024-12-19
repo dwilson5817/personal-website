@@ -1,0 +1,36 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="60 60 260 260">
+    <defs>
+        <style>
+            .cls-1 {
+                fill: url(#linear-gradient);
+            }
+            
+            .cls-2 {
+                font-size: 110px;
+                font-family: Helvetica-Bold, Helvetica;
+                font-weight: 700;
+                letter-spacing: 0.01em;
+            }
+            
+            .cls-2, .cls-3 {
+                fill: #fff;
+            }
+        </style>
+        
+        <linearGradient id="linear-gradient" x1="60" y1="60" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#30a0da"/>
+            <stop offset="0.21" stop-color="#54ac82"/>
+            <stop offset="0.37" stop-color="#6db543"/>
+            <stop offset="0.45" stop-color="#77b82a"/>
+            <stop offset="0.53" stop-color="#7fbb2c"/>
+            <stop offset="0.65" stop-color="#95c330"/>
+            <stop offset="0.81" stop-color="#b9d137"/>
+            <stop offset="0.98" stop-color="#eae441"/>
+            <stop offset="1" stop-color="#efe642"/>
+        </linearGradient>
+    </defs>
+    
+    <rect class="cls-1" x="60" y="60" width="260" height="260" rx="20"/>
+    <text class="cls-2" transform="translate(85 190)">DW</text>
+    <rect class="cls-3" x="95" y="270" width="110" height="15"/>
+</svg>
