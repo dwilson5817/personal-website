@@ -1,8 +1,11 @@
 import BackgroundImage from "@/assets/code.jpg";
+import { CSSProperties } from "react";
+
+type CSSPropertiesWithVariables = CSSProperties & Record<`--${string}`, number | string>;
 
 export const Splash = () => (
   <div
-    style={{ "--image-url": `url(${BackgroundImage})` }}
+    style={{ "--image-url": `url(${BackgroundImage})` } as CSSPropertiesWithVariables}
     className="text-center bg-[image:var(--image-url)] bg-top border-white/25 border-b b-x"
   >
     <div className="w-full backdrop-blur-md bg-grey-950/30">
