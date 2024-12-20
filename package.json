@@ -20,6 +20,7 @@
     "typescript": "~5.7.2"
   },
   "dependencies": {
+    "@aws-solutions-constructs/aws-cloudfront-s3": "^2.74.0",
     "aws-cdk-lib": "2.173.2",
     "constructs": "^10.0.0",
     "source-map-support": "^0.5.21"
