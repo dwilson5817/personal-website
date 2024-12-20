@@ -25,6 +25,7 @@
     ]
   },
   "exclude": [
+    "personal-website",
     "node_modules",
     "cdk.out"
   ]
