@@ -1,10 +1,21 @@
-stages:
-  - test
-  - deploy
+# The Docker image that will be used to build your app
+image: node:lts
 
-sast:
-  stage: test
-
-include:
-  - template: Security/SAST.gitlab-ci.yml
-  - component: gitlab.dylanw.dev/infrastructure/cdk-deployment-base/js-cdk-deploy@v1.2
+pages:
+  stage: deploy
+  cache:
+    key:
+      files:
+        - package-lock.json
+      prefix: npm
+    paths:
+      - node_modules/
+  script:
+    - npm install
+    - npm run build
+    - cp -a dist/. public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
