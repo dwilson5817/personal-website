@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="60 60 260 260">
   <defs>
-    <linearGradient id="icon_mre6yn8c_grad" x1="60" y1="60" x2="260" y2="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00cdac" />
-      <stop offset="50%" stop-color="#02aab0" />
-      <stop offset="100%" stop-color="#0292a1" />
+    <linearGradient id="icon_twajxfy8_grad" x1="60" y1="60" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34e89e" />
+      <stop offset="100%" stop-color="#1a7351" />
     </linearGradient>
-    <clipPath id="icon_mre6yn8c_clip">
-      <rect x="60" y="60" width="260" height="260" rx="20" />
-    </clipPath>
   </defs>
-  <g clip-path="url(#icon_mre6yn8c_clip)">
-    <rect x="60" y="60" width="260" height="260" rx="20" fill="url(#icon_mre6yn8c_grad)" />
-    <text x="85" y="190" font-size="110" font-family="Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="0.01em" fill="#fff">DW</text>
-    <rect x="95" y="270" width="110" height="15" fill="#fff" />
-  </g>
+  <rect x="60" y="60" width="260" height="260" rx="20" ry="20" fill="url(#icon_twajxfy8_grad)" />
+  <text x="85" y="190" font-size="110" font-family="Helvetica, Arial, sans-serif" font-weight="700" letter-spacing="0.01em" fill="#fff">DW</text>
+  <rect x="95" y="270" width="110" height="15" fill="#fff" />
 </svg>
